@@ -1,0 +1,19 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: fx-fetcher
+spec:
+  template:
+    spec:
+      containers:
+      - image: ghcr.io/avan80/fx-fetcher:3a6952b3b6fbe3fcc871d1e169c5fbfdfd0a78d8
+        name: fx-fetcher
+        env:
+        - name: DB_HOST
+          value: postgres
+        envFrom:
+        - configMapRef:
+            name: postgres-config
+        - secretRef:
+            name: postgres-secret
+      restartPolicy: Never
