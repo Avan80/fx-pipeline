@@ -9,7 +9,9 @@ spec:
   selector:
     matchLabels:
       app: postgres
-  strategy: {}
+  strategy:
+    type: Recreate
+    rollingUpdate: null
   template:
     metadata:
       labels:
